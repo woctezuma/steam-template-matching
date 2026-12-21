@@ -8,11 +8,14 @@ NUM_RGB_CHANNELS = 3
 
 
 def remove_transparency_channel(image):
-    return image[..., :NUM_RGB_CHANNELS]
+    if image.ndim == 3 and image.shape[2] > NUM_RGB_CHANNELS:
+        return image[..., :NUM_RGB_CHANNELS]
+    return image
 
 
 def reshape_image(image, scale=1.0):
-    return skimage.transform.rescale(image, (scale, scale, 1))
+    factors = (scale, scale) + (1,) * (image.ndim - 2)
+    return skimage.transform.rescale(image, factors)
 
 
 def load_image(path_or_url, allow_transparency=False):
