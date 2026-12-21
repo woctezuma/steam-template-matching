@@ -45,7 +45,7 @@ def show_template_matching_result(result, image, template, score):
     ax2.set_axis_off()
     ax2.set_title("image")
     # highlight matched region
-    hcoin, wcoin, num_channels = template.shape
+    hcoin, wcoin = template.shape[:2]
     rect = plt.Rectangle((x, y), wcoin, hcoin, edgecolor="r", facecolor="none")
     ax2.add_patch(rect)
 
