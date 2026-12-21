@@ -25,8 +25,4 @@ def get_image_path(image_config):
 
 
 def get_template_scale(image_config):
-    try:
-        template_scale = image_config["template_scale"]
-    except KeyError:
-        template_scale = None
-    return template_scale
+    return image_config.get("template_scale", 1.0)

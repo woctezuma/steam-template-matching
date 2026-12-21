@@ -15,6 +15,8 @@ The goal of this repository is to provide a Colab notebook to match a template w
 python main.py
 ```
 
+The first run downloads the template and test images listed in `data/` into `img/`; subsequent runs reuse the local copies.
+
 ## Results
 
 ```
