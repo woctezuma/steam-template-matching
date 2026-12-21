@@ -7,14 +7,18 @@ from src.pipeline_utils import load_image_from_disk
 
 
 def compute_correlation_image(image, template):
-    return np.squeeze(match_template(image, template))
+    result = match_template(image, template)
+    singleton_axes = tuple(
+        axis for axis in range(2, result.ndim) if result.shape[axis] == 1
+    )
+    return np.squeeze(result, axis=singleton_axes)
 
 
 def compute_score(result, verbose=False):
     score = np.max(result)
 
     if verbose:
-        print(f"Correlation score: {score:.2}")
+        print(f"Correlation score: {score:.2f}")
 
     return score
 
@@ -49,9 +53,9 @@ def show_template_matching_result(result, image, template, score):
     rect = plt.Rectangle((x, y), wcoin, hcoin, edgecolor="r", facecolor="none")
     ax2.add_patch(rect)
 
-    ax3.imshow(np.squeeze(result))
+    ax3.imshow(result)
     ax3.set_axis_off()
-    ax3.set_title(f"correlation map (max={score:.2})")
+    ax3.set_title(f"correlation map (max={score:.2f})")
     # highlight matched region
     ax3.autoscale(False)
     ax3.plot(x, y, "o", markeredgecolor="r", markerfacecolor="none", markersize=10)
