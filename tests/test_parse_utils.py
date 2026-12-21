@@ -39,6 +39,6 @@ def test_get_template_scale():
     assert get_template_scale(CONFIG) == 0.5
 
 
-def test_get_template_scale_defaults_to_none():
+def test_get_template_scale_defaults_to_one():
     config = {key: value for key, value in CONFIG.items() if key != "template_scale"}
-    assert get_template_scale(config) is None
+    assert get_template_scale(config) == 1.0
